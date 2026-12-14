@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: omni-linux-desktop
+    runtime: docker
+    plan: free   # 512 MB is very tight; switch to "standard" (2 GB) for comfort
+    healthCheckPath: /healthz
+    envVars:
+      - key: AUTH_TOKEN
+        generateValue: true
+      - key: SCREEN_SIZE
+        value: 1280x720
